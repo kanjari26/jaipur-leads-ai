@@ -1,0 +1,522 @@
+{
+  "info": {
+    "name": "Jaipur Leads AI Platform API",
+    "description": "Complete API collection for the AI-powered lead generation platform for handicraft manufacturers in Jaipur.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Obtain Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('token', jsonData.access);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/token/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "token", ""]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"your-refresh-token\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/token/refresh/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "token", "refresh", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "List Companies",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/?page=1&page_size=25",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", ""],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "25"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Source",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/?source=indiamart",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", ""],
+              "query": [{"key": "source", "value": "indiamart"}]
+            }
+          }
+        },
+        {
+          "name": "Search Companies",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/?search=blue+pottery",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", ""],
+              "query": [{"key": "search", "value": "blue pottery"}]
+            }
+          }
+        },
+        {
+          "name": "Create Company",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jaipur Artisans Hub\",\n  \"website\": \"https://jaipurartisanshub.in\",\n  \"email\": \"contact@jaipurartisanshub.in\",\n  \"phone\": \"+919876543210\",\n  \"city\": \"Jaipur\",\n  \"product_categories\": [\"handicrafts\", \"blue pottery\", \"home decor\"],\n  \"description\": \"Premium handicraft manufacturer and exporter based in Jaipur\",\n  \"export_markets\": [\"USA\", \"UK\", \"Europe\"],\n  \"source\": \"manual\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Company",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/{{company_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", "{{company_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Company",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_verified\": true,\n  \"phone\": \"+919999988888\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/{{company_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", "{{company_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Company",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/{{company_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", "{{company_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Enrich Company Website",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/{{company_id}}/enrich/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", "{{company_id}}", "enrich", ""]
+            }
+          }
+        },
+        {
+          "name": "Export Companies CSV",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/companies/export/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "companies", "export", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "List Leads",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", ""]
+            }
+          }
+        },
+        {
+          "name": "Filter by Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/?status=NEW",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", ""],
+              "query": [{"key": "status", "value": "NEW"}]
+            }
+          }
+        },
+        {
+          "name": "Filter by Score Range",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/?score__gte=50&score__lte=100",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", ""],
+              "query": [
+                {"key": "score__gte", "value": "50"},
+                {"key": "score__lte", "value": "100"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Lead Detail",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/{{lead_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", "{{lead_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Lead",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONTACTED\",\n  \"priority\": \"HIGH\",\n  \"notes\": \"Spoke with the owner, interested in AI catalog solution\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/{{lead_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", "{{lead_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Analyze Lead",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/{{lead_id}}/analyze/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", "{{lead_id}}", "analyze", ""]
+            }
+          }
+        },
+        {
+          "name": "Bulk Analyze Leads",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lead_ids\": [\"lead-id-1\", \"lead-id-2\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/bulk-analyze/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", "bulk-analyze", ""]
+            }
+          }
+        },
+        {
+          "name": "Lead Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/stats/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", "stats", ""]
+            }
+          }
+        },
+        {
+          "name": "Export Leads CSV",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/leads/export/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "leads", "export", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scraper",
+      "item": [
+        {
+          "name": "Run Scraper",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source\": \"indiamart\",\n  \"queries\": [\n    \"handicraft manufacturer jaipur\",\n    \"block print exporter jaipur\",\n    \"blue pottery jaipur\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/scraper/run/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "scraper", "run", ""]
+            }
+          }
+        },
+        {
+          "name": "Run JustDial Scraper",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source\": \"justdial\",\n  \"queries\": [\n    \"handicraft manufacturers in jaipur\",\n    \"handicraft exporters in jaipur\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/scraper/run/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "scraper", "run", ""]
+            }
+          }
+        },
+        {
+          "name": "Job Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/scraper/jobs/{{task_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "scraper", "jobs", "{{task_id}}", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Outreach",
+      "item": [
+        {
+          "name": "List Campaigns",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/campaigns/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "campaigns", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Campaign",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Q1 Handicraft Outreach\",\n  \"description\": \"Campaign targeting handicraft exporters\",\n  \"campaign_type\": \"EMAIL\",\n  \"target_product_categories\": [\"handicrafts\", \"blue pottery\", \"block print\"],\n  \"target_export_markets\": [\"USA\", \"UK\"],\n  \"ai_model_used\": \"gpt-4o\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/campaigns/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "campaigns", ""]
+            }
+          }
+        },
+        {
+          "name": "Campaign Detail",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/campaigns/{{campaign_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "campaigns", "{{campaign_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Generate Messages",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/campaigns/{{campaign_id}}/generate/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "campaigns", "{{campaign_id}}", "generate", ""]
+            }
+          }
+        },
+        {
+          "name": "List Messages",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/messages/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "messages", ""]
+            }
+          }
+        },
+        {
+          "name": "Filter Messages by Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/messages/?status=DRAFT",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "messages", ""],
+              "query": [{"key": "status", "value": "DRAFT"}]
+            }
+          }
+        },
+        {
+          "name": "Message Detail",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/messages/{{message_id}}/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "messages", "{{message_id}}", ""]
+            }
+          }
+        },
+        {
+          "name": "Mark as Sent",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sent_at\": \"2026-06-15T10:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/messages/{{message_id}}/mark-sent/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "messages", "{{message_id}}", "mark-sent", ""]
+            }
+          }
+        },
+        {
+          "name": "Outreach Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/outreach/stats/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "outreach", "stats", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Engine",
+      "item": [
+        {
+          "name": "Analyze Company",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_id\": \"{{company_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ai/analyze-company/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ai", "analyze-company", ""]
+            }
+          }
+        },
+        {
+          "name": "Generate Outreach",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lead_id\": \"{{lead_id}}\",\n  \"campaign_id\": \"{{campaign_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ai/generate-outreach/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ai", "generate-outreach", ""]
+            }
+          }
+        },
+        {
+          "name": "Batch Analyze",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_ids\": [\"company-id-1\", \"company-id-2\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/ai/batch-analyze/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ai", "batch-analyze", ""]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

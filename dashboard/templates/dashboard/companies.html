@@ -1,0 +1,58 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Companies{% endblock %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">Companies</h2>
+    <form method="get" class="flex space-x-2">
+        <input type="text" name="search" value="{{ current_search|default:'' }}" placeholder="Search companies..." class="border rounded px-3 py-1 text-sm w-64">
+        <select name="source" class="border rounded px-3 py-1 text-sm">
+            <option value="">All Sources</option>
+            {% for s in sources %}
+            <option value="{{ s }}" {% if current_source == s %}selected{% endif %}>{{ s|title }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-1 rounded text-sm hover:bg-indigo-700">Search</button>
+    </form>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="w-full text-left">
+        <thead>
+            <tr class="border-b bg-gray-50 text-gray-500 text-sm uppercase">
+                <th class="py-3 px-4">Name</th>
+                <th class="py-3 px-4">Website</th>
+                <th class="py-3 px-4">Categories</th>
+                <th class="py-3 px-4">Source</th>
+                <th class="py-3 px-4">Verified</th>
+                <th class="py-3 px-4">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+            <tr class="border-b hover:bg-gray-50">
+                <td class="py-3 px-4 font-medium">{{ company.name|truncatechars:40 }}</td>
+                <td class="py-3 px-4 text-sm text-blue-600">
+                    {% if company.website %}<a href="{{ company.website }}" target="_blank">{{ company.website|truncatechars:30 }}</a>{% else %}<span class="text-gray-400">N/A</span>{% endif %}
+                </td>
+                <td class="py-3 px-4 text-sm text-gray-600">{{ company.product_categories|join:", "|truncatechars:35 }}</td>
+                <td class="py-3 px-4"><span class="px-2 py-1 bg-gray-100 text-xs rounded">{{ company.source }}</span></td>
+                <td class="py-3 px-4">
+                    {% if company.is_verified %}
+                    <span class="text-green-600 font-bold">Yes</span>
+                    {% else %}
+                    <span class="text-gray-400">No</span>
+                    {% endif %}
+                </td>
+                <td class="py-3 px-4 space-x-2 text-sm">
+                    <a href="/admin/companies/company/{{ company.id }}/change/" class="text-indigo-600 hover:text-indigo-800">Edit</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="/api/v1/companies/{{ company.id }}/enrich/" class="text-green-600 hover:text-green-800">Enrich</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="py-8 text-center text-gray-400">No companies found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
